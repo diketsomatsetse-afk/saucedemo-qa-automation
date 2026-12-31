@@ -12,7 +12,7 @@ def test_add_item_updates_badge_and_cart(logged_in, cart_page):
     expect(logged_in.cart_badge).to_have_text("1")
 
     logged_in.open_cart()
-    assert cart_page.names() == [BACKPACK]
+    expect(cart_page.item_names).to_have_text([BACKPACK])
 
 
 def test_add_two_items(logged_in, cart_page):
@@ -21,7 +21,7 @@ def test_add_two_items(logged_in, cart_page):
     expect(logged_in.cart_badge).to_have_text("2")
 
     logged_in.open_cart()
-    assert sorted(cart_page.names()) == sorted([BACKPACK, BIKE_LIGHT])
+    expect(cart_page.item_names).to_have_text([BACKPACK, BIKE_LIGHT])
 
 
 def test_remove_item_clears_badge(logged_in):
