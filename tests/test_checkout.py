@@ -28,6 +28,7 @@ def test_complete_purchase(logged_in, cart_page, checkout_page):
 def test_order_totals_are_correct(logged_in, cart_page, checkout_page):
     _go_to_checkout(logged_in, cart_page, BACKPACK, BIKE_LIGHT)
     checkout_page.fill_information("Test", "User", "2000")
+    expect(checkout_page.item_prices).to_have_count(2)  # wait for the overview page
 
     item_total = checkout_page.item_total()
     assert checkout_page.subtotal_value() == item_total
