@@ -4,6 +4,7 @@ SauceDemo is a public practice site. The test accounts below are published
 on its own login page for anyone to use, so they are safe to keep in code.
 """
 import pytest
+from playwright.sync_api import expect
 
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
@@ -27,7 +28,9 @@ def login_page(page):
 def logged_in(login_page, page):
     """Log in as the standard user and return the inventory page."""
     login_page.login(STANDARD_USER, PASSWORD)
-    return InventoryPage(page)
+    inventory = InventoryPage(page)
+    expect(inventory.items).to_have_count(6)  # wait until products have rendered
+    return inventory
 
 
 @pytest.fixture
